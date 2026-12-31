@@ -13,8 +13,14 @@ FetchContent_Declare(SFML
     SYSTEM)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(Hitman src/main.cpp)
+add_executable(Hitman src/main.cpp
+    src/Button.h)
 target_compile_features(Hitman PRIVATE cxx_std_17)
-target_link_libraries(Hitman PRIVATE SFML::Graphics)
+target_link_libraries(Hitman 
+PRIVATE SFML::Graphics
+PRIVATE SFML::System
+PRIVATE SFML::Window
+PRIVATE SFML::Audio
+)
 
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT main)
