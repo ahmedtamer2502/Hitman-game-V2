@@ -13,8 +13,12 @@ FetchContent_Declare(SFML
     SYSTEM)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(Hitman src/main.cpp
-    src/Button.cpp)
+add_executable(Hitman 
+    src/main.cpp
+    src/Button.cpp
+    src/EventHandler.cpp
+    src/Globals.cpp
+    )
 target_compile_features(Hitman PRIVATE cxx_std_17)
 target_link_libraries(Hitman 
 PRIVATE SFML::Graphics
