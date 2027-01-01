@@ -1,10 +1,10 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <optional>
 
 class Globals
 {
 public:
-    Globals() = default;
-
     static sf::RenderWindow window;
+    static std::optional<sf::Event> event;
 };

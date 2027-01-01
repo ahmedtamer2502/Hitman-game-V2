@@ -2,8 +2,6 @@
 #include <iostream>
 #include "Globals.h"
 
-class EventHandler;
-
 Button::Button(int width, int height) : rect(sf::Vector2f(width, height))
 {
     rect.setFillColor(sf::Color::Green);
@@ -35,8 +33,12 @@ bool Button::inButtonArea()
 
 void Button::detectClick()
 {
-    if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && inButtonArea())
-        onClick();
+
+    if (const auto *mouseEvent = Globals::event->getIf<sf::Event::MouseButtonPressed>())
+    {
+        if (mouseEvent->button == sf::Mouse::Button::Left && inButtonArea())
+            onClick();
+    }
 }
 
 void Button::onClick()
@@ -47,5 +49,5 @@ void Button::onClick()
 void Button::draw(sf::RenderTarget &target, sf::RenderStates states) const
 {
     states.transform *= getTransform();
-    target.draw(rect);
+    target.draw(rect, states);
 }

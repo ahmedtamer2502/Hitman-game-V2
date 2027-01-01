@@ -7,12 +7,12 @@ public:
     Button(int width, int height);
 
     void detectClick();
-    void onClick();
+    virtual void onClick();
     bool inButtonArea();
+    sf::RectangleShape rect;
 
 private:
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
-    sf::RectangleShape rect;
     sf::Vector2f size;
     int width;
     int height;
