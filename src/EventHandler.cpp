@@ -3,6 +3,8 @@
 #include "Button.h"
 #include "Globals.h"
 
+// all game events handled here
+
 class Button2 : public Button
 {
 public:
@@ -27,7 +29,7 @@ void EventHandler::gameLoop()
     Button2 btn2(100, 100);
 
     btn2.setPosition(sf::Vector2f(100, 100));
-    btn2.rect.setFillColor(sf::Color::Red);
+    btn2.setFillColor(sf::Color::Red);
 
     while (Globals::window.isOpen())
     {
@@ -36,17 +38,19 @@ void EventHandler::gameLoop()
 
         while (Globals::event = Globals::window.pollEvent())
         {
+            // check if event is pressing close button to close
             if (Globals::event->is<sf::Event::Closed>())
-                Globals::window.close();
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
             {
-                std::cout << "left" << std::endl;
+                Globals::window.close();
+                // add close button in game
             }
+
+            // button click detection
             btn.detectClick();
             btn2.detectClick();
         }
-        // std::cout << "Frame " << frameCount++ << std::endl;
 
+        // clear draw display cycle
         Globals::window.clear();
         Globals::window.draw(btn);
         Globals::window.draw(btn2);

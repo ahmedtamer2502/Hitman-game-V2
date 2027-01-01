@@ -2,6 +2,7 @@
 #include <iostream>
 #include "Globals.h"
 
+// button constructor
 Button::Button(int width, int height) : rect(sf::Vector2f(width, height))
 {
     rect.setFillColor(sf::Color::Green);
@@ -11,6 +12,13 @@ Button::Button(int width, int height) : rect(sf::Vector2f(width, height))
     this->height = height;
 }
 
+// sets the buttons color
+void Button::setFillColor(sf::Color color)
+{
+    rect.setFillColor(color);
+}
+
+// checks if the click is in the button area
 bool Button::inButtonArea()
 {
     sf::Vector2i mousePos = sf::Mouse::getPosition(Globals::window);
@@ -31,6 +39,7 @@ bool Button::inButtonArea()
     }
 }
 
+// detects if the button was clicked
 void Button::detectClick()
 {
 
@@ -41,11 +50,13 @@ void Button::detectClick()
     }
 }
 
+// test function can be overridden in child class
 void Button::onClick()
 {
     std::cout << "Clicked" << std::endl;
 }
 
+// the required draw function
 void Button::draw(sf::RenderTarget &target, sf::RenderStates states) const
 {
     states.transform *= getTransform();

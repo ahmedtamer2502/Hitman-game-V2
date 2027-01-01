@@ -5,6 +5,7 @@
 class Globals
 {
 public:
+    // declaring global variables
     static sf::RenderWindow window;
     static std::optional<sf::Event> event;
 };
